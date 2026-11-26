@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OChat · Grok Bot 组织架构</title>
+<style>
+  :root {
+    --ink: #141210;
+    --paper: #f7f4ef;
+    --cream: #efe9df;
+    --cinnabar: #c45a4a;
+    --taupe: #8a8378;
+    --line: #d6d0c6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 2.5rem 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--taupe);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.04em;
+  }
+  .chief {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 1.4rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+  }
+  .chief h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .chief p { font-size: 0.88rem; opacity: 0.85; }
+  .managers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .manager {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.2rem 1.1rem;
+  }
+  .manager h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    border-bottom: 2px solid var(--cinnabar);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.8rem;
+    display: inline-block;
+  }
+  .manager .role {
+    color: var(--taupe);
+    font-size: 0.82rem;
+    margin-bottom: 0.8rem;
+  }
+  .workers {
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .workers li {
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--line);
+    color: #555;
+  }
+  .workers li:last-child { border-bottom: none; }
+  .pending { color: var(--taupe); font-style: italic; }
+  .principles {
+    background: var(--cream);
+    border-left: 3px solid var(--cinnabar);
+    padding: 1.2rem 1.4rem;
+    margin-top: 1rem;
+  }
+  .principles h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+  }
+  .principles ul {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .principles li { margin-bottom: 0.4rem; }
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--taupe);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>OChat</h1>
+<div class="subtitle">Grok Bot 组织架构 · 首席幕僚制</div>
+
+<div class="chief">
+  <h2>Chief of Staff</h2>
+  <p>唯一对外入口 · 负责路由、汇总、每日摘要<br>花钱、发帖、合并代码须先请示</p>
+</div>
+
+<div class="managers">
+
+  <div class="manager">
+    <h3>安全 Manager</h3>
+    <div class="role">外资银行网络安全管理</div>
+    <ul class="workers">
+      <li class="pending">威胁情报 bot（待建）</li>
+      <li class="pending">合规跟踪 bot（待建）</li>
+      <li class="pending">漏洞研究 bot（待建）</li>
+      <li class="pending">事件响应支持 bot（待建）</li>
+    </ul>
+  </div>
+
+  <div class="manager">
+    <h3>投资 Manager</h3>
+    <div class="role">投资研究与管理</div>
+    <ul class="workers">
+      <li class="pending">市场动态 bot（待建）</li>
+      <li class="pending">财报解读 bot（待建）</li>
+      <li class="pending">策略笔记 bot（待建）</li>
+    </ul>
+  </div>
+
+  <div class="manager">
+    <h3>生活 Manager</h3>
+    <div class="role">日常与生活事务</div>
+    <ul class="workers">
+      <li class="pending">日程与提醒 bot（待建）</li>
+      <li class="pending">出行规划 bot（待建）</li>
+      <li class="pending">日常决策 bot（待建）</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="principles">
+  <h3>设计原则（参考 poteto mode）</h3>
+  <ul>
+    <li>一个 bot 一个职责，不跨岗</li>
+    <li>Manager 只拆分、审查、汇总，不亲自干活</li>
+    <li>Worker 向 Manager 汇报，Manager 向 Chief 汇报</li>
+    <li>结果不直达用户，最终由 Chief 给出一条清晰摘要</li>
+    <li>必须验证完成才算完成，反 slop</li>
+  </ul>
+</div>
+
+<footer>OChat · 按需扩展 worker · 2026</footer>
+
+</body>
+</html>
